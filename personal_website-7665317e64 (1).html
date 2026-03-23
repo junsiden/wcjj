@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="吴承骏 - 个人主页 | 金融学专业学生">
+    <title>吴承骏 - 个人主页 | Wu Chengjun - Personal Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: white;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .profile-section {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .name {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .title {
+            font-size: 1.4em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 1em;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            font-size: 1.3em;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 12px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 50px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        /* Bio Section */
+        .bio-text {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 2;
+            text-align: justify;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .bio-text p {
+            margin-bottom: 15px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .skill-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .skill-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .skill-level {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Education Timeline */
+        .timeline {
+            position: relative;
+            margin-top: 25px;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -48px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #667eea;
+        }
+
+        .timeline-date {
+            font-size: 0.95em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .timeline-institution {
+            font-size: 1.05em;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .timeline-description {
+            color: #777;
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 0.95em;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 25px;
+            }
+
+            .name {
+                font-size: 2.2em;
+            }
+
+            .main-content {
+                padding: 35px 25px;
+            }
+
+            .section-title {
+                font-size: 1.6em;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .header-content {
+                flex-direction: column;
+            }
+
+            .lang-switch {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .timeline-item::before {
+                left: -38px;
+            }
+        }
+
+        /* Hidden content based on language */
+        [lang="en"] {
+            display: none;
+        }
+
+        body.english [lang="zh"] {
+            display: none;
+        }
+
+        body.english [lang="en"] {
+            display: block;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .lang-switch {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="profile-section">
+                    <h1 class="name" lang="zh">吴承骏</h1>
+                    <h1 class="name" lang="en">Wu Chengjun</h1>
+                    
+                    <p class="title" lang="zh">金融学本科生 | 数据分析爱好者</p>
+                    <p class="title" lang="en">Finance Undergraduate | Data Analysis Enthusiast</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <span>3467722107@qq.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">🎓</span>
+                            <span lang="zh">华东政法大学 | 金融学专业</span>
+                            <span lang="en">East China University of Political Science and Law | Finance Major</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">🏸</span>
+                            <span lang="zh">兴趣：羽毛球、数据分析</span>
+                            <span lang="en">Interests: Badminton, Data Analysis</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="zh">中文</button>
+                    <button class="lang-btn" data-lang="en">English</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Bio Section -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">👋</span>
+                    <span lang="zh">个人简介</span>
+                    <span lang="en">About Me</span>
+                </h2>
+                <div class="bio-text">
+                    <p lang="zh">
+                        我是华东政法大学金融学专业的一名本科生，对金融数据分析、量化投资和风险管理充满热情。在校期间，我不仅专注于金融专业知识的学习，还积极拓展数据科学技能，致力于将编程技术与金融实务相结合。我相信跨学科的思维模式能够为解决复杂的金融问题提供新的视角。
+                    </p>
+                    <p lang="zh">
+                        在学术研究方面，我对金融市场波动性建模、投资组合优化和金融科技应用特别感兴趣。我喜欢通过数据分析来发现市场规律，用Python进行金融数据挖掘和可视化分析。同时，我也注重培养自己的批判性思维和解决问题的能力，善于从不同角度分析问题。
+                    </p>
+                    <p lang="zh">
+                        在团队合作中，我具备良好的沟通能力和协作精神，能够快速适应不同的团队环境。我热爱运动，特别是羽毛球，这项运动不仅锻炼了我的身体素质，也培养了我的竞技精神和团队意识。我始终保持学习的热情，愿意接受新的挑战，不断提升自己的专业能力和综合素质。
+                    </p>
+                    <p lang="en">
+                        I am an undergraduate student majoring in Finance at East China University of Political Science and Law, passionate about financial data analysis, quantitative investment, and risk management. During my studies, I not only focus on professional finance knowledge but also actively expand my data science skills, committed to combining programming technology with financial practice. I believe interdisciplinary thinking patterns can provide new perspectives for solving complex financial problems.
+                    </p>
+                    <p lang="en">
+                        In terms of academic research, I am particularly interested in financial market volatility modeling, portfolio optimization, and fintech applications. I enjoy discovering market patterns through data analysis and using Python for financial data mining and visualization. At the same time, I also focus on developing my critical thinking and problem-solving abilities, adept at analyzing issues from different angles.
+                    </p>
+                    <p lang="en">
+                        In team collaboration, I possess good communication skills and a collaborative spirit, able to quickly adapt to different team environments. I love sports, especially badminton, which not only exercises my physical fitness but also cultivates my competitive spirit and team awareness. I always maintain enthusiasm for learning, willing to accept new challenges, and continuously improve my professional capabilities and comprehensive qualities.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">🛠️</span>
+                    <span lang="zh">专业技能</span>
+                    <span lang="en">Skills</span>
+                </h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-icon">🐍</div>
+                        <div class="skill-name">Python</div>
+                        <div class="skill-level">Intermediate</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">💰</div>
+                        <div class="skill-name" lang="zh">经济学</div>
+                        <div class="skill-name" lang="en">Economics</div>
+                        <div class="skill-level">Advanced</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">📊</div>
+                        <div class="skill-name" lang="zh">数据分析</div>
+                        <div class="skill-name" lang="en">Data Analysis</div>
+                        <div class="skill-level">Intermediate</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">✍️</div>
+                        <div class="skill-name" lang="zh">写作能力</div>
+                        <div class="skill-name" lang="en">Writing</div>
+                        <div class="skill-level">Advanced</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">💼</div>
+                        <div class="skill-name" lang="zh">办公软件</div>
+                        <div class="skill-name" lang="en">Office Suite</div>
+                        <div class="skill-level">Advanced</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">🤝</div>
+                        <div class="skill-name" lang="zh">社交能力</div>
+                        <div class="skill-name" lang="en">Communication</div>
+                        <div class="skill-level">Advanced</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">📈</div>
+                        <div class="skill-name" lang="zh">金融建模</div>
+                        <div class="skill-name" lang="en">Financial Modeling</div>
+                        <div class="skill-level">Intermediate</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">🔍</div>
+                        <div class="skill-name" lang="zh">批判性思维</div>
+                        <div class="skill-name" lang="en">Critical Thinking</div>
+                        <div class="skill-level">Advanced</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">🎓</span>
+                    <span lang="zh">教育经历</span>
+                    <span lang="en">Education</span>
+                </h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2024 - 2028</div>
+                        <div class="timeline-title" lang="zh">本科在读</div>
+                        <div class="timeline-title" lang="en">Bachelor's Degree (In Progress)</div>
+                        <div class="timeline-institution" lang="zh">华东政法大学 | 金融学专业</div>
+                        <div class="timeline-institution" lang="en">East China University of Political Science and Law | Finance Major</div>
+                        <div class="timeline-description" lang="zh">
+                            系统学习金融学核心课程，包括公司金融、投资学、金融市场学等。同时积极学习Python编程和数据分析技能，参与金融数据建模实践项目。注重理论与实践相结合，培养解决实际金融问题的能力。
+                        </div>
+                        <div class="timeline-description" lang="en">
+                            Systematically studying core finance courses including corporate finance, investment, financial markets, etc. Actively learning Python programming and data analysis skills, participating in financial data modeling practice projects. Emphasizing the combination of theory and practice, developing the ability to solve practical financial problems.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">📚</span>
+                    <span lang="zh">相关课程</span>
+                    <span lang="en">Relevant Courses</span>
+                </h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-icon">🏦</div>
+                        <div class="skill-name" lang="zh">公司金融</div>
+                        <div class="skill-name" lang="en">Corporate Finance</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">📊</div>
+                        <div class="skill-name" lang="zh">投资学</div>
+                        <div class="skill-name" lang="en">Investment Analysis</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">📈</div>
+                        <div class="skill-name" lang="zh">金融市场学</div>
+                        <div class="skill-name" lang="en">Financial Markets</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">💹</div>
+                        <div class="skill-name" lang="zh">证券投资分析</div>
+                        <div class="skill-name" lang="en">Securities Analysis</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">🔢</div>
+                        <div class="skill-name" lang="zh">计量经济学</div>
+                        <div class="skill-name" lang="en">Econometrics</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">📉</div>
+                        <div class="skill-name" lang="zh">风险管理</div>
+                        <div class="skill-name" lang="en">Risk Management</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p lang="zh">最后更新：2024年3月22日 | 如有合作意向，欢迎通过邮件联系</p>
+            <p lang="en">Last Updated: March 22, 2024 | For collaboration inquiries, please contact via email</p>
+        </footer>
+    </div>
+
+    <script>
+        // Language switching functionality
+        const langButtons = document.querySelectorAll('.lang-btn');
+        
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const lang = button.getAttribute('data-lang');
+                
+                // Update button states
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Switch language
+                if (lang === 'en') {
+                    document.body.classList.add('english');
+                } else {
+                    document.body.classList.remove('english');
+                }
+                
+                // Add smooth transition effect
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.animation = 'none';
+                    section.offsetHeight; // Trigger reflow
+                    section.style.animation = 'fadeIn 0.8s ease';
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.8s ease';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').each(section => {
+            observer.observe(section);
+        });
+
+        // Add hover effect to skill items
+        document.querySelectorAll('.skill-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
